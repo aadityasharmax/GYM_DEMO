@@ -119,9 +119,20 @@ input, select, textarea { font-family: inherit; }
   position: fixed;
   inset: 0 0 auto 0;
   z-index: 100;
+}
+/* The scrolled background/blur live on ::before rather than .nav itself —
+   backdrop-filter on .nav would make it the containing block for its
+   position:fixed descendants (.nav__links), collapsing the full-screen
+   mobile menu down to .nav's own 76px-tall box once scrolled. */
+.nav::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
   transition: background 0.3s ease, box-shadow 0.3s ease;
 }
-.nav.scrolled {
+.nav.scrolled::before {
   background: rgba(10, 10, 11, 0.85);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
@@ -715,6 +726,15 @@ input, select, textarea { font-family: inherit; }
 }
 .totop.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
 .totop:hover { background: var(--accent); color: #0a0a0b; }
+
+/* Mobile nav overlay covers the full screen — keep the floaters out of the
+   way rather than depending on z-index/backdrop-filter stacking, which
+   some mobile browsers don't compare consistently against the overlay. */
+body.nav-open .whatsapp,
+body.nav-open .totop {
+  opacity: 0;
+  pointer-events: none;
+}
 
 /* ═══════════════════════════════════════════
    RESPONSIVE

@@ -29,7 +29,11 @@ export default function Navbar() {
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
-    return () => (document.body.style.overflow = "");
+    document.body.classList.toggle("nav-open", open);
+    return () => {
+      document.body.style.overflow = "";
+      document.body.classList.remove("nav-open");
+    };
   }, [open]);
 
   const close = () => setOpen(false);
